@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Merry Christmas</title>
+<meta name="claude:search" content="Cartão de Natal romântico e interativo em estilo scrapbook vintage. Abre a capa, o presente com laço vermelho e o envelope com selo de cera, e revela uma carta de amor em três páginas com neve caindo e música de caixinha opcional. Parecido com um cartão digital ou carta de Natal animada.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Abril+Fatface&family=Kalam:wght@400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+
+
+</head>
+<body>
+<div id="bgblur"></div>
+
+<main id="stage" class="s0" aria-live="polite">
+
+  <!-- ===== AS 6 IMAGENS ORIGINAIS (troque os arquivos em /assets para editar) ===== -->
+  <div id="layers">
+    <div class="layer"><img src="assets/capa.jpg"        alt="Merry Christmas — capa do cartão"></div>
+    <div class="layer"><img src="assets/presente.jpg"    alt="Um presente de Natal com laço vermelho"></div>
+    <div class="layer"><img src="assets/envelope.jpg"    alt="Envelope vermelho com selo de cera dourado"></div>
+    <div class="layer"><img src="assets/carta-intro.jpg" alt="Carta de apresentação: Meu amor"></div>
+    <div class="layer"><img src="assets/carta-1.jpg"     alt="Primeira carta"></div>
+    <div class="layer"><img src="assets/carta-2.jpg"     alt="Segunda parte da carta"></div>
+  </div>
+
+  <!-- brilho nas luzes da capa -->
+  <div class="glows" id="glows" aria-hidden="true"></div>
+
+  <!-- neve + partículas -->
+  <canvas id="fx" aria-hidden="true"></canvas>
+
+  <div class="flash" id="flash" aria-hidden="true"></div>
+  <div class="gift-clone" id="giftClone" aria-hidden="true"></div>
+
+  <!-- PÁGINA 1 -->
+  <button class="stamp-btn cover-btn" id="startBtn">Abrir presente</button>
+
+  <!-- PÁGINA 2 -->
+  <div class="ring open-ring" aria-hidden="true"></div>
+  <button class="hot gift-hot" id="giftHot" aria-label="Abrir o presente"></button>
+  <button class="hot open-hot" id="openHot" aria-label="Abrir"></button>
+
+  <!-- PÁGINA 2 (envelope) -->
+  <div class="seal-glow" aria-hidden="true"></div>
+  <button class="hot env-hot" id="envHot" aria-label="Abrir o envelope"></button>
+  <div class="hint env-hint" aria-hidden="true">toque no envelope</div>
+
+  <!-- PÁGINA 3 -->
+  <div class="letter-nav" id="letterNav">
+    <button class="navbtn" id="prevLetter" aria-label="Página anterior">&#8592;</button>
+    <span class="dots" aria-hidden="true"><i></i><i></i><i></i></span>
+    <button class="navbtn" id="nextLetter" aria-label="Próxima página">&#8594;</button>
+  </div>
+</main>
+
+<button id="back" class="ctl" aria-label="Voltar" hidden>&#8592;</button>
+<button id="music" class="ctl pulse" aria-label="Ativar música" aria-pressed="false">
+  <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M9 18V6l10-2v12.2A3 3 0 1 1 17 14V7.3L11 8.5V18a3 3 0 1 1-2-2.8z"/></svg>
+  <i class="slash"></i>
+</button>
+
+<div id="loader"><span>✦</span></div>
+
+<script src="script.js"></script>
+</body>
+</html>
